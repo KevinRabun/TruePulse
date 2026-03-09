@@ -263,11 +263,11 @@ jobs:
           az acr login --name ${{ needs.get-infrastructure.outputs.acrLoginServer }}
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Docker meta
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ needs.get-infrastructure.outputs.acrLoginServer }}/truepulse-api
           tags: |
@@ -275,7 +275,7 @@ jobs:
             type=raw,value=${{ needs.setup.outputs.environment }}-latest
 
       - name: Build and push
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./src/backend
           push: true
