@@ -95,7 +95,7 @@ jobs:
           pytest tests/ -v --cov=app --cov-report=xml --cov-report=term-missing
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           files: src/backend/coverage.xml
           flags: backend
@@ -156,7 +156,7 @@ jobs:
           npm test -- --coverage --watchAll=false
 
       - name: Upload coverage
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v6
         with:
           files: src/frontend/coverage/lcov.info
           flags: frontend
@@ -200,7 +200,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Azure Login
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
